@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#c9f3fa" />
+    <title>きょうのきらめき占い</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500;700&family=Nunito:wght@700;800;900&display=swap');
+
+:root { --ink:#2d5268; --sky:#dff8fc; --aqua:#88dbe8; --blue:#69bfe0; --navy:#337999; --pink:#ff94b7; --yellow:#ffd970; --white:#fff; --shadow:0 14px 35px rgba(65,154,181,.16); }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:linear-gradient(150deg,#edfcff 0%,#caf3fa 48%,#e6faff 100%); font-family:"Kiwi Maru","Hiragino Maru Gothic ProN",sans-serif; min-height:100vh; }
+body::before, body::after { content:""; position:fixed; z-index:-1; border-radius:999px; filter:blur(1px); opacity:.55; }
+body::before { width:280px;height:280px;background:#fff3bd;top:-100px;right:-80px; } body::after { width:240px;height:240px;background:#d9caff;bottom:-90px;left:-85px; }
+.app-shell { width:min(960px,calc(100% - 32px)); margin:0 auto; padding:55px 0 70px; }
+.hero { text-align:center; margin-bottom:28px; }.eyebrow,.step,.label { color:#5fb4cd; font:800 .73rem/1 "Nunito",sans-serif; letter-spacing:.16em; }.hero h1 { margin:9px 0 12px; color:#2b718e; font-size:clamp(1.7rem,5vw,2.65rem); letter-spacing:.04em; }.hero h1 span { color:var(--yellow); font-size:.72em; vertical-align:middle; }.hero>p { max-width:570px; margin:auto; font-size:.88rem; line-height:1.8; }
+.card,.fortune-sheet,.loading-card { background:rgba(255,255,255,.94); border:1px solid rgba(255,255,255,.9); border-radius:26px; box-shadow:var(--shadow); }.form-card { padding:27px clamp(20px,5vw,45px) 17px; }.card-heading { display:flex; align-items:center; gap:14px; margin-bottom:22px; }.heading-icon { display:grid; place-items:center; width:45px;height:45px; border-radius:16px; background:#e8faff; color:#62c3dc; font-size:1.6rem; }.step { margin:0 0 5px; }.card-heading h2 { margin:0; font-size:1.13rem; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }.form-grid label span { display:block; margin:0 0 7px 3px; color:#48819a; font-size:.82rem; font-weight:bold; } input { width:100%; border:2px solid #d9f2f6; border-radius:13px; padding:13px 14px; outline:0; background:#fbfeff; color:var(--ink); font:500 .95rem "Kiwi Maru",sans-serif; transition:.2s; } input:focus { border-color:#8bdced; box-shadow:0 0 0 4px #e5f9fc; }.form-error { min-height:18px;margin:8px 2px 0;color:#e75981;font-size:.75rem; }.primary-button,.secondary-button { border:0; border-radius:999px; min-height:51px; padding:12px 25px; cursor:pointer; font:800 .94rem "Kiwi Maru",sans-serif; transition:transform .2s,box-shadow .2s; }.primary-button { width:100%; color:#fff; background:linear-gradient(115deg,#67c9dd,#77addf); box-shadow:0 8px 17px rgba(67,163,193,.3); }.primary-button span { margin-right:5px;font-size:1.15em; }.primary-button:hover,.secondary-button:hover { transform:translateY(-2px); }.primary-button:disabled { cursor:wait; opacity:.6; transform:none; }.date-note { margin:14px 0 0; text-align:center; color:#79aab9; font-size:.72rem; }
+.loading-card { margin:28px auto 0; padding:33px 25px; max-width:490px; text-align:center; }.crystal-wrap { position:relative; width:95px;height:84px;margin:auto; }.crystal { display:grid; place-items:center; margin:auto; width:65px;height:65px;border-radius:25px 25px 25px 5px; transform:rotate(45deg); background:linear-gradient(135deg,#78dbe9,#a7e1ff); color:white; box-shadow:0 0 0 8px #ebfcff,0 8px 23px #a0dce9; animation:float 1.5s ease-in-out infinite; }.crystal::first-letter { transform:rotate(-45deg); }.crystal-wrap i { position:absolute; width:9px;height:9px;border-radius:50%;background:#ffd970; animation:twinkle 1.2s infinite alternate; }.crystal-wrap i:nth-child(2){top:9px;right:4px}.crystal-wrap i:nth-child(3){bottom:3px;left:5px;animation-delay:.4s}.crystal-wrap i:nth-child(4){right:9px;bottom:14px;animation-delay:.7s}.loading-card p { margin:16px 0 15px;font-weight:bold; }.loading-card small { color:#81aebd;font-size:.72rem; }.progress-track { overflow:hidden;height:9px;margin:0 auto 10px;max-width:320px;border-radius:999px;background:#e4f7fa; }.progress-track span { display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#80dbe9,#ffb9cb,#ffe182);transition:width .35s ease; }
+.result { margin-top:28px; }.fortune-sheet { overflow:hidden; }.result-header { padding:30px 24px 22px;text-align:center;background:linear-gradient(130deg,#ecfcff,#f7fdff);border-bottom:1px solid #dcf4f7; }.result-header .eyebrow { margin:0; }.result-header h2 { margin:7px 0 7px;color:#2f7895;font-size:clamp(1.25rem,4vw,1.7rem); }.result-header h2 span { color:#ef749e; }.result-header p:last-child { margin:0;color:#8bb5c2;font-size:.73rem; }
+.overall { display:flex;align-items:center;gap:20px;padding:29px clamp(20px,5vw,45px);background:linear-gradient(105deg,#fffef4,#fff9e3); }.orb { flex:0 0 76px;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#fff0a3,#ffd365);color:#fff;font-size:2.45rem;box-shadow:0 6px 15px #ffd97d80; }.label { margin:0 0 5px; }.overall h3 { display:flex;align-items:center;gap:8px;margin:0 0 8px;color:#d5882c;font-size:1.3rem; }.overall h3 span:last-child { padding:4px 9px;border-radius:10px;background:#fff;color:#e49a42;font:800 .77rem "Nunito",sans-serif; }.overall p:last-child { margin:0;font-size:.82rem;line-height:1.75; }
+.fortune-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:20px clamp(14px,3vw,28px); }.fortune-card { padding:18px;border-radius:19px;background:#f7fdff;border:1px solid #e4f5f8; }.fortune-card h3 { display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#397e9b;font-size:.98rem; }.fortune-card h3 span:first-child { display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:#d8f5fa;color:#57b7d0;font-size:1rem; }.rank { color:#ec789c!important;font-size:.87rem!important; }.fortune-card p { margin:0;color:#547a8a;font-size:.75rem;line-height:1.8; }
+.lucky-section { margin:0 clamp(14px,3vw,28px) 26px;padding:23px;border-radius:21px;background:#fefaff;border:1px solid #f7e8f1;text-align:center; }.lucky-section h3 { margin:6px 0 18px;color:#a66c90;font-size:1rem; }.lucky-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:9px; }.lucky-grid div { padding:8px 4px;border-radius:13px;background:#fff; }.lucky-grid span { color:#f38cad;font-size:1.25rem; }.lucky-grid div:nth-child(2) span { color:#f5bf4c; }.lucky-grid div:nth-child(3) span { color:#75cbb8; }.lucky-grid p { margin:2px 0 5px;color:#9c8d98;font-size:.62rem; }.lucky-grid strong { display:block;color:#805f74;font-size:.75rem; }.result-footer { padding:14px 20px;background:#e7faff;color:#5792a9;text-align:center;font-size:.7rem; }.result-actions { display:flex;justify-content:center;gap:12px;margin-top:19px; }.result-actions .primary-button { width:auto; }.secondary-button { border:2px solid #a5dae5;background:#fff;color:#4c9fb7; }.pdf-hint { margin:9px 0;text-align:center;color:#6d9eae;font-size:.69rem; }
+.sparkles b { position:fixed;z-index:-1;color:#fff;opacity:.7;animation:twinkle 1.5s infinite alternate; }.sparkles b:nth-child(1){top:18%;left:9%;font-size:18px}.sparkles b:nth-child(2){top:32%;right:8%;font-size:22px;animation-delay:.4s}.sparkles b:nth-child(3){top:75%;right:12%;font-size:10px;animation-delay:.8s}.sparkles b:nth-child(4){top:58%;left:6%;font-size:22px;animation-delay:1.1s}.sparkles b:nth-child(5){top:10%;right:19%;font-size:12px}.sparkles b:nth-child(6){bottom:8%;left:20%;font-size:10px;animation-delay:.6s}
+@keyframes float { 50% { transform:rotate(45deg) translate(-7px,-7px); } } @keyframes twinkle { from { transform:scale(.6);opacity:.25; } to { transform:scale(1.15);opacity:1; } }
+@media (max-width:620px){.app-shell{padding-top:35px}.form-grid,.fortune-grid{grid-template-columns:1fr}.fortune-grid{gap:9px}.fortune-card{padding:15px}.overall{align-items:flex-start;gap:14px}.orb{flex-basis:60px;width:60px;height:60px;font-size:1.9rem}.lucky-section{padding:18px 10px}.result-actions{align-items:center;flex-direction:column}.result-actions button{width:min(300px,100%)!important;}.hero>p{font-size:.78rem}.form-card{border-radius:21px}}
+@media print { @page { size:A4; margin:12mm; } body{background:#fff;}.app-shell{width:100%;padding:0}.hero,.form-card,.loading-card,.no-print,.sparkles{display:none!important}.result{margin:0}.fortune-sheet{box-shadow:none;border:1px solid #d9edf2;border-radius:15px}.result-header{padding:17px}.overall{padding:18px 26px}.fortune-grid{padding:13px 18px;gap:8px}.fortune-card{padding:12px}.fortune-card p{font-size:.67rem}.lucky-section{margin:0 18px 16px;padding:15px}.result-footer{padding:10px}.result-header h2{font-size:1.35rem} }
+
+    </style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">DAILY FORTUNE</p>
+        <h1 id="page-title"><span>✦</span> きょうのきらめき占い <span>✦</span></h1>
+        <p>あなたの名前、生年月日、そして今日の星のめぐりから、とっておきの一日をお届けします。</p>
+      </section>
+
+      <section class="card form-card" aria-labelledby="form-title">
+        <div class="card-heading">
+          <span class="heading-icon">☁</span>
+          <div>
+            <p class="step">STEP 01</p>
+            <h2 id="form-title">あなたのことを教えてね</h2>
+          </div>
+        </div>
+        <form id="fortune-form" novalidate>
+          <div class="form-grid">
+            <label>
+              <span>おなまえ</span>
+              <input id="name" name="name" type="text" maxlength="30" placeholder="例：さくら" autocomplete="name" required />
+            </label>
+            <label>
+              <span>生年月日</span>
+              <input id="birthday" name="birthday" type="date" required />
+            </label>
+          </div>
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button id="fortune-button" class="primary-button" type="submit"><span>✧</span> きょうの運勢を占う</button>
+        </form>
+        <p class="date-note">今日の日付：<time id="today-date"></time></p>
+      </section>
+
+      <section id="loading" class="loading-card" aria-live="polite" aria-hidden="true" hidden>
+        <div class="crystal-wrap" aria-hidden="true"><div class="crystal">✦</div><i></i><i></i><i></i></div>
+        <p id="loading-message">星たちにたずねています…</p>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <small>きらめきを集めるまで、あと少し</small>
+      </section>
+
+      <section id="result" class="result" aria-live="polite" hidden>
+        <article id="fortune-sheet" class="fortune-sheet">
+          <header class="result-header">
+            <p class="eyebrow">TODAY'S MESSAGE</p>
+            <h2><span id="result-name"></span>さんのきょうの運勢</h2>
+            <p id="result-date"></p>
+          </header>
+
+          <section class="overall" aria-labelledby="overall-title">
+            <div class="orb" aria-hidden="true"><span id="overall-symbol">☀</span></div>
+            <div>
+              <p class="label">総合運</p>
+              <h3 id="overall-title"><span id="overall-rank"></span><span id="overall-score"></span></h3>
+              <p id="overall-text"></p>
+            </div>
+          </section>
+
+          <div id="fortune-grid" class="fortune-grid"></div>
+
+          <section class="lucky-section">
+            <p class="label">LUCKY HINTS</p>
+            <h3>今日のハッピーを呼びこむもの</h3>
+            <div class="lucky-grid">
+              <div><span>♡</span><p>ラッキーカラー</p><strong id="lucky-color"></strong></div>
+              <div><span>✦</span><p>ラッキーアイテム</p><strong id="lucky-item"></strong></div>
+              <div><span>☘</span><p>ラッキーアクション</p><strong id="lucky-action"></strong></div>
+            </div>
+          </section>
+
+          <footer class="result-footer">小さな良いことを見逃さないで。今日がすてきな一日になりますように ♡</footer>
+        </article>
+        <div class="result-actions no-print">
+          <button id="retry-button" class="secondary-button" type="button">もう一度見る</button>
+          <button id="pdf-button" class="primary-button pdf-button" type="button"><span>↓</span> PDFで保存</button>
+        </div>
+        <p class="pdf-hint no-print">保存画面で「PDFに保存」を選んでください。</p>
+      </section>
+    </main>
+    <div class="sparkles" aria-hidden="true"><b>✦</b><b>✧</b><b>●</b><b>✦</b><b>✧</b><b>●</b></div>
+    <script>
+const $ = (selector) => document.querySelector(selector);
+const form = $('#fortune-form');
+const nameInput = $('#name');
+const birthdayInput = $('#birthday');
+const button = $('#fortune-button');
+const error = $('#form-error');
+const loading = $('#loading');
+const loadingMessage = $('#loading-message');
+const progressBar = $('#progress-bar');
+const result = $('#result');
+
+const ranks = [
+  { name: '大吉', score: '95 - 100点', symbol: '☀' },
+  { name: '中吉', score: '82 - 94点', symbol: '✦' },
+  { name: '小吉', score: '68 - 81点', symbol: '☘' },
+  { name: '吉', score: '54 - 67点', symbol: '☁' },
+  { name: '末吉', score: '40 - 53点', symbol: '☾' }
+];
+const details = {
+  '金銭運': [
+    '小さな節約がうれしい発見につながる日。買う前に一度「本当に今必要？」と問いかけると、あとで自分をほめたくなりそう。',
+    '人からのおすすめにツキあり。気になっていたものは、価格と使い道を比べてから選ぶと満足度がアップします。',
+    '財布の中を整えると金運の流れもすっきり。レシートを整理して、お気に入りの小物に目を向けてみて。',
+    '今日は経験にお金を使うのが吉。心が弾む小さなごほうびが、明日へのやる気を連れてきてくれます。'
+  ],
+  '恋愛運': [
+    '飾らないひとことが心に届く日。気になる人にも、いつものあなたらしい笑顔で接するとやさしい空気が生まれます。',
+    '相手の好きなことを聞くと会話が弾みそう。答えを急がず、うなずきながら耳を傾けるのが鍵です。',
+    '大切な人に感謝を伝えるチャンス。「ありがとう」を少し丁寧に言うだけで、ふたりの距離がふわりと近づきます。',
+    '自分をいたわる時間が恋の魅力を育てる日。好きな香りや音楽で気分を満たしてから、誰かに会いましょう。'
+  ],
+  '健康運': [
+    '体がよろこぶ小さな習慣を始めるのにぴったり。背すじを伸ばして深呼吸すると、気持ちまで軽くなります。',
+    'がんばりすぎに気づける日。温かい飲み物をゆっくり味わって、目と肩をひと休みさせてあげて。',
+    '朝の光を浴びると元気のスイッチが入りそう。少しだけ遠回りして、季節の空気を吸い込むのがおすすめです。',
+    '眠る前の時間を大切に。画面から目を離して、今日よかったことをひとつ思い出すと心地よく眠れます。'
+  ],
+  '仕事運': [
+    '丁寧な確認が大きな信頼につながる日。いつもより一呼吸おいて見直すと、すてきな仕上がりになります。',
+    'アイデアがきらりと光りそう。思いついたことは小さくてもメモに残しておくと、後から役立つヒントに。',
+    '周りと手を取り合うことで前進できます。困ったときは遠慮せず、短く具体的に相談してみてください。',
+    '優先順位をひとつ決めると集中力が上がる日。最初の15分だけでも、いちばん大切なことに取りかかりましょう。'
+  ]
+};
+const overallMessages = [
+  '軽やかな追い風が吹いています。気になったことには、まず小さく一歩を踏み出してみて。思いがけないうれしいつながりが待っていそうです。',
+  'ゆっくり育ててきたことに光が当たる日。完璧を目指しすぎず、今できることを大切にすると、心が満たされる出来事に出会えます。',
+  'いつもの毎日に小さな変化を加えると運気が上向きに。新しい道を選ぶ、違う色を身につけるなど、好奇心を大事にしてみましょう。',
+  '自分のペースを取り戻す日です。まわりと比べず、心地よいリズムを守るほど、必要な答えが自然と見えてきます。'
+];
+const colors = ['ミルキーブルー', 'レモンイエロー', 'さくらピンク', 'ラベンダー', 'ミントグリーン', 'アプリコット'];
+const items = ['小さなミラー', '星のモチーフ', 'お気に入りのペン', 'ハンカチ', '透明なボトル', '丸いアクセサリー'];
+const actions = ['空を見上げる', '誰かをほめる', '机の上を整える', '新しい音楽を聴く', '深呼吸を3回する', '写真を一枚撮る'];
+
+function localDate() {
+  const now = new Date();
+  const offset = now.getTimezoneOffset() * 60000;
+  return new Date(now - offset).toISOString().slice(0, 10);
+}
+function showDate() {
+  const date = new Date(`${localDate()}T00:00:00`);
+  return new Intl.DateTimeFormat('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }).format(date);
+}
+function hash(value) {
+  let h = 2166136261;
+  for (let i = 0; i < value.length; i++) { h ^= value.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function seeded(seed) {
+  let state = seed >>> 0;
+  return () => { state += 0x6D2B79F5; let t = state; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function pick(list, random) { return list[Math.floor(random() * list.length)]; }
+function rankFor(random) { const roll = random(); return roll < .08 ? ranks[0] : roll < .27 ? ranks[1] : roll < .58 ? ranks[2] : roll < .84 ? ranks[3] : ranks[4]; }
+function renderCard(title, icon, rank, text) {
+  return `<article class="fortune-card"><h3><span>${icon}</span>${title} <span class="rank">${rank.name}</span></h3><p>${text}</p></article>`;
+}
+function generateFortune(name, birthday) {
+  const random = seeded(hash(`${name.trim().toLocaleLowerCase('ja-JP')}|${birthday}|${localDate()}`));
+  const overall = rankFor(random);
+  const categories = [
+    ['金銭運', '￥'], ['恋愛運', '♡'], ['健康運', '☘'], ['仕事運', '✎']
+  ].map(([title, icon]) => ({ title, icon, rank: rankFor(random), text: pick(details[title], random) }));
+  return { overall, overallText: pick(overallMessages, random), categories, color: pick(colors, random), item: pick(items, random), action: pick(actions, random) };
+}
+function displayFortune(name, fortune) {
+  $('#result-name').textContent = name.trim();
+  $('#result-date').textContent = showDate();
+  $('#overall-symbol').textContent = fortune.overall.symbol;
+  $('#overall-rank').textContent = fortune.overall.name;
+  $('#overall-score').textContent = fortune.overall.score;
+  $('#overall-text').textContent = fortune.overallText;
+  $('#fortune-grid').innerHTML = fortune.categories.map((item) => renderCard(item.title, item.icon, item.rank, item.text)).join('');
+  $('#lucky-color').textContent = fortune.color;
+  $('#lucky-item').textContent = fortune.item;
+  $('#lucky-action').textContent = fortune.action;
+}
+function runAnimation(callback) {
+  const messages = ['星たちにたずねています…', '今日のきらめきを集めています…', 'あなたへのメッセージを選んでいます…', 'もうすぐ占いが届きます…'];
+  let count = 0;
+  loading.hidden = false;
+  loading.setAttribute('aria-hidden', 'false');
+  result.hidden = true;
+  button.disabled = true;
+  progressBar.style.width = '0%';
+  const timer = setInterval(() => {
+    count += 1;
+    progressBar.style.width = `${Math.min(count * 7.2, 94)}%`;
+    loadingMessage.textContent = messages[Math.min(Math.floor(count / 4), messages.length - 1)];
+  }, 360);
+  setTimeout(() => {
+    clearInterval(timer);
+    progressBar.style.width = '100%';
+    setTimeout(() => {
+      loading.hidden = true;
+      loading.setAttribute('aria-hidden', 'true');
+      button.disabled = false;
+      callback();
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+  }, 5000);
+}
+
+$('#today-date').textContent = showDate();
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = nameInput.value.trim();
+  const birthday = birthdayInput.value;
+  if (!name || !birthday) { error.textContent = 'おなまえと生年月日を入力してください。'; return; }
+  if (birthday > localDate()) { error.textContent = '生年月日は今日以前の日付を入力してください。'; return; }
+  error.textContent = '';
+  const fortune = generateFortune(name, birthday);
+  runAnimation(() => displayFortune(name, fortune));
+});
+$('#retry-button').addEventListener('click', () => { result.hidden = true; nameInput.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('#pdf-button').addEventListener('click', () => window.print());
+
+    </script>
+  </body>
+</html>
+
